@@ -10,7 +10,6 @@ import {
 } from 'recharts';
 import { Button, Header, Segment } from 'semantic-ui-react';
 import { dateAndTimeStringFromSeconds, monthStringFromTime } from '../utils/dateString';
-import getRatingColorStyle from '../utils/getRatingColorStyle';
 import { calculateTimeTick } from '../utils/graphUtilities';
 
 export interface RatingBand {
@@ -29,6 +28,7 @@ interface Props {
   data: DataPoint[];
   ratingBands: RatingBand[];
   yTicks: number[];
+  getRatingColorStyle: (rating: number) => { color: string };
   isEnglish?: boolean;
 }
 
@@ -36,7 +36,7 @@ const CHART_MARGIN_LEFT = 10;
 const CHART_MARGIN_RIGHT = 20;
 const Y_AXIS_WIDTH = 60;
 
-const RatingGraph: React.FC<Props> = ({ data, ratingBands, yTicks: allYTicks, isEnglish = false }) => {
+const RatingGraph: React.FC<Props> = ({ data, ratingBands, yTicks: allYTicks, getRatingColorStyle, isEnglish = false }) => {
   const [refAreaLeft, setRefAreaLeft] = useState<number | undefined>(undefined);
   const [refAreaRight, setRefAreaRight] = useState<number | undefined>(undefined);
   const [zoomDomain, setZoomDomain] = useState<{ left: number; right: number } | null>(null);
