@@ -1,20 +1,20 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import getRatingColorStyle from '../utils/getRatingColorStyle';
 
-const RatingColoredName: React.FC<{ rating: number; name: string }> = ({
-  rating,
-  name,
-}) => {
+const RatingColoredName: React.FC<{
+  rating: number;
+  name: string;
+  getRatingColorStyle: (rating: number) => { color: string };
+}> = ({ rating, name, getRatingColorStyle }) => {
   if (rating >= 3000) {
     return (
       <>
         <Black>{name[0]}</Black>
-        <Colored rating={rating}>{name.substr(1)}</Colored>
+        <Colored style={getRatingColorStyle(rating)}>{name.substr(1)}</Colored>
       </>
     );
   } else {
-    return <Colored rating={rating}>{name}</Colored>;
+    return <Colored style={getRatingColorStyle(rating)}>{name}</Colored>;
   }
 };
 
@@ -22,8 +22,6 @@ const Black = styled.span`
   color: #000000;
 `;
 
-const Colored = styled.span`
-  ${(props: { rating: number }) => getRatingColorStyle(props.rating)};
-`;
+const Colored = styled.span``;
 
 export default RatingColoredName;
