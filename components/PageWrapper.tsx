@@ -7,6 +7,7 @@ interface Props {
   children: any;
   appName: string;
   accountId?: string;
+  inverted?: boolean;
   onNavigateHome: () => void;
   onNavigateContests: () => void;
   onNavigateRanking: () => void;
@@ -19,6 +20,7 @@ const PageWrapper: React.FC<Props> = ({
   children,
   appName,
   accountId,
+  inverted = true,
   onNavigateHome,
   onNavigateContests,
   onNavigateRanking,
@@ -40,7 +42,7 @@ const PageWrapper: React.FC<Props> = ({
         flexDirection: 'column',
       }}
     >
-      <Menu fixed="top" inverted={true} style={{ overflow: 'auto' }}>
+      <Menu fixed="top" inverted={inverted} style={{ overflow: 'auto' }}>
         <Menu.Item header={true} onClick={onNavigateHome}>
           {appName}
         </Menu.Item>
@@ -59,12 +61,12 @@ const PageWrapper: React.FC<Props> = ({
         {children}
       </Container>
       <div style={{ height: '5em' }} />
-      <Segment inverted={true} vertical={true} style={{ padding: '2em 0em' }}>
+      <Segment inverted={inverted} vertical={true} style={{ padding: '2em 0em' }}>
         <Container textAlign="center">
-          <Button basic={true} inverted={true} onClick={onNavigateContact}>
+          <Button basic={true} inverted={inverted} onClick={onNavigateContact}>
             Contact Me
           </Button>
-          <Divider inverted={true} />
+          <Divider inverted={inverted} />
           <p>Copyright © 2019 sono. All rights reserved.</p>
         </Container>
       </Segment>
