@@ -1,6 +1,4 @@
 import React, { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { useHistory, useLocation } from 'react-router-dom';
 import { Button, Container, Divider, Menu, Segment } from 'semantic-ui-react';
 
 interface Props {
@@ -8,6 +6,10 @@ interface Props {
   appName: string;
   accountId?: string;
   inverted?: boolean;
+  /** Current route path, used to reset scroll position on navigation. Pass
+   * your router's location (e.g. react-router's `location.pathname` or
+   * Next.js's `usePathname()`). */
+  pathname: string;
   onNavigateHome: () => void;
   onNavigateContests: () => void;
   onNavigateRanking: () => void;
@@ -21,6 +23,7 @@ const PageWrapper: React.FC<Props> = ({
   appName,
   accountId,
   inverted = true,
+  pathname,
   onNavigateHome,
   onNavigateContests,
   onNavigateRanking,
@@ -28,11 +31,9 @@ const PageWrapper: React.FC<Props> = ({
   onLogout,
   onNavigateContact,
 }) => {
-  const location = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location]);
+  }, [pathname]);
 
   return (
     <div
